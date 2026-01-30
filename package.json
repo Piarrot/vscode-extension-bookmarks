@@ -1,0 +1,158 @@
+{
+  "name": "bookmarks",
+  "displayName": "bookmarks",
+  "description": "An extension to add and edit bookmarks of files and folders in a big project",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.1"
+  },
+  "keywords": [
+    "bookmarks",
+    "favorites",
+    "files",
+    "navigation",
+    "productivity"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bookmarks-explorer",
+          "title": "Bookmarks",
+          "icon": "$(bookmark)"
+        }
+      ]
+    },
+    "views": {
+      "bookmarks-explorer": [
+        {
+          "icon": "$(bookmark)",
+          "id": "bookmarks",
+          "name": "Bookmarks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.add",
+        "title": "Add Bookmark",
+        "icon": "$(add)"
+      },
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.rename",
+        "title": "Rename",
+        "icon": "$(edit)"
+      },
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.delete",
+        "title": "Delete",
+        "icon": "$(trash)"
+      },
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.filter",
+        "title": "Filter",
+        "icon": "$(filter)"
+      },
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.clearFilter",
+        "title": "Clear Filter",
+        "icon": "$(filter-filled)"
+      },
+      {
+        "category": "Bookmarks",
+        "command": "bookmarks.open",
+        "title": "Open"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bookmarks.add",
+          "when": "view == bookmarks",
+          "group": "navigation"
+        },
+        {
+          "command": "bookmarks.refresh",
+          "when": "view == bookmarks",
+          "group": "navigation"
+        },
+        {
+          "command": "bookmarks.filter",
+          "when": "view == bookmarks && !bookmarks.isFiltered",
+          "group": "navigation"
+        },
+        {
+          "command": "bookmarks.clearFilter",
+          "when": "view == bookmarks && bookmarks.isFiltered",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "bookmarks.rename",
+          "when": "view == bookmarks",
+          "group": "inline"
+        },
+        {
+          "command": "bookmarks.delete",
+          "when": "view == bookmarks",
+          "group": "inline"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "bookmarks.add",
+          "group": "7_modification"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "bookmarks.add",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.52.0",
+    "eslint": "^9.39.2",
+    "esbuild": "^0.27.2",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
