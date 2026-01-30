@@ -1,71 +1,73 @@
-# bookmarks README
+# Bookmarks
 
-This is the README for your extension "bookmarks". After writing up a brief description, we recommend including the following sections.
+A simple and efficient VS Code extension to bookmark files and folders in your workspace for quick access and better navigation in large projects.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- **Quick Bookmarking**: Add files and folders to your bookmarks with a single click
+- **Custom Labels**: Rename bookmarks with meaningful labels for better organization
+- **Smart Filtering**: Filter your bookmarks by name to quickly find what you need
+- **Visual Indicators**: Missing files/folders are clearly marked as "(missing)"
+- **Multiple Access Points**: Add bookmarks from the Explorer context menu, editor title bar, or the Bookmarks view
+- **Automatic Detection**: Automatically detects whether a bookmark is a file or folder and displays appropriate icons
+- **Quick Open**: Click any bookmark to reveal it in the Explorer and open files in the editor
 
-For example if there is an image subfolder under your extension project workspace:
+## Usage
 
-\!\[feature X\]\(images/feature-x.png\)
+### Adding Bookmarks
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+You can add bookmarks in multiple ways:
+
+1. **From the Explorer**: Right-click on any file or folder in the Explorer and select "Add Bookmark"
+2. **From the Editor**: Click the bookmark icon in the editor title bar while viewing a file
+3. **From the Bookmarks View**: Click the "+" icon in the Bookmarks sidebar to add the currently active file
+
+### Managing Bookmarks
+
+- **Rename**: Click the edit icon next to any bookmark and enter a new label
+- **Delete**: Click the trash icon to remove a bookmark
+- **Filter**: Click the filter icon and type to search through your bookmarks
+- **Refresh**: Click the refresh icon to update the bookmark list
+
+### Opening Bookmarks
+
+Simply click on any bookmark to:
+
+- Reveal it in the Explorer
+- Open files directly in the editor (folders are revealed only)
+
+## Extension Views
+
+This extension adds a dedicated **Bookmarks** view to the Activity Bar (sidebar) where you can manage all your bookmarks in one place.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
-
-## Extension Settings
-
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+- Visual Studio Code version 1.108.1 or higher
 
 ## Known Issues
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+- Bookmarks are stored per workspace using workspace state
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 0.0.1
 
-### 1.0.0
+Initial release of Bookmarks extension:
 
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+- Add, rename, and delete bookmarks
+- Filter bookmarks by name
+- Support for both files and folders
+- Visual indicators for missing files
+- Multiple ways to add bookmarks
 
 ---
 
-## Following extension guidelines
+## Contributing
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+Found a bug or have a feature request? Please open an issue on the [GitHub repository](https://github.com/Piarrot/vscode-extension-bookmarks).
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+## License
 
-## Working with Markdown
+See [LICENSE](./LICENSE) file for details.
 
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+**Enjoy organizing your workspace!**
