@@ -3,6 +3,7 @@
   "displayName": "bookmarks",
   "description": "An extension to add and edit bookmarks of files and folders in a big project",
   "version": "0.0.1",
+  "publisher": "ultharsoftware",
   "engines": {
     "vscode": "^1.108.1"
   },
