@@ -1,6 +1,6 @@
 {
-  "name": "bookmarks",
-  "displayName": "bookmarks",
+  "name": "project-bookmarks",
+  "displayName": "Project Bookmarks",
   "description": "An extension to add and edit bookmarks of files and folders in a big project",
   "version": "0.0.1",
   "publisher": "ultharsoftware",
